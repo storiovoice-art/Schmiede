@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Konzeptschmiede</string>
+    <string name="title_activity_main">Konzeptschmiede</string>
+    <string name="package_name">de.konzeptschmiede.app</string>
+    <string name="custom_url_scheme">de.konzeptschmiede.app</string>
+</resources>

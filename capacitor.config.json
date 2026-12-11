@@ -1,0 +1,6 @@
+{
+  "appId": "de.konzeptschmiede.app",
+  "appName": "Konzeptschmiede",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#14151a" }
+}
