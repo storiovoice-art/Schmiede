@@ -12,7 +12,7 @@ const stripHtml = (s: string) => s.replace(/<(h2|h3|li|p|div|br)\b/gi, ' $&').re
 export function keywordWeight(text: string): number {
   const t = text.toLowerCase();
   return cfg.schluesselwoerter.reduce((sum, k) =>
-    sum + (k.stems.some((s) => new RegExp('(^|[^\\p{L}])' + s.replace(/[-]/g, '\\-'), 'u').test(t)) ? k.gewicht : 0), 0);
+    sum + (k.stems.some((s) => new RegExp('(^|[^\\p{L}])' + s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'u').test(t)) ? k.gewicht : 0), 0);
 }
 
 /** Abschnitte = durch Leerzeilen getrennte Blöcke plus Aufzählungszeilen */

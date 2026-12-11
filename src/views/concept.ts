@@ -37,7 +37,7 @@ export function conceptView(id: string, tab: string, params: URLSearchParams): H
     h('div', { class: 'row', style: 'flex-wrap:nowrap;margin-bottom:10px' },
       h('button', { class: 'icon-btn', 'aria-label': 'Zurück', onclick: () => go('#/') }, icon('zurueck')),
       h('div', { class: 'concept-icon', style: 'background:' + c.color + ';width:34px;height:34px' }, icon(c.icon, 18)),
-      h('h2', { style: 'margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap', class: 'grow' }, c.name || 'Ohne Namen')),
+      h('h2', { id: 'concept-title', style: 'margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap', class: 'grow' }, c.name || 'Ohne Namen')),
     h('div', { class: 'tabs' }, TABS.map(([k, l]) =>
       h('a', { class: 'tab' + (k === tab ? ' active' : ''), href: `#/c/${c.id}/${k}` }, l))),
     body);
@@ -55,8 +55,10 @@ function overview(c: Concept, isNew: boolean): HTMLElement {
   const upd = (fn: () => void) => () => { fn(); save(c); };
   const name = h('input', {
     value: c.name, placeholder: 'Name des Konzepts',
-    oninput: (e: Event) => { c.name = (e.target as HTMLInputElement).value; save(c); },
-    onblur: () => refresh(),
+    oninput: (e: Event) => {
+      c.name = (e.target as HTMLInputElement).value; save(c);
+      const t = document.getElementById('concept-title'); if (t) t.textContent = c.name || 'Ohne Namen';
+    },
   });
   if (isNew) setTimeout(() => { name.focus(); name.select(); }, 80);
   return h('div', { class: 'stack' },
