@@ -1,6 +1,7 @@
 import './style.css';
 import { h, icon } from './ui';
 import { initStore, onReplace, state } from './store';
+import { calibrationFactor, setFactor } from './estimate';
 import { conceptsView } from './views/concepts';
 import { conceptView } from './views/concept';
 import { todayView } from './views/today';
@@ -28,6 +29,7 @@ export function refresh() {
 
 function render(animate = true) {
   document.documentElement.dataset.theme = state.data.settings.theme;
+  setFactor(calibrationFactor(state.data.concepts).factor);
   const [path, query] = (location.hash || '#/').split('?');
   const parts = path.replace(/^#\/?/, '').split('/').filter(Boolean);
   const params = new URLSearchParams(query ?? '');

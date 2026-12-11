@@ -1,0 +1,26 @@
+{
+  "_info": "Schätzformel: Prozent = (basis + Wörter*proWort + Abschnitte*proAbschnitt + Checklistenpunkte*proChecklistenpunkt + Summe Schlüsselwort-Gewichte) * Plattform-Faktor * persönlicher Korrekturfaktor",
+  "basis": 4,
+  "proWort": 0.08,
+  "proAbschnitt": 1.5,
+  "proChecklistenpunkt": 0.8,
+  "plattform": { "pc": 1.1, "mobile": 1.0 },
+  "spanne": 0.25,
+  "groessen": { "S": 10, "M": 25, "L": 50 },
+  "kalibrierung": { "alpha": 0.35, "minFaktor": 0.25, "maxFaktor": 4 },
+  "schluesselwoerter": [
+    { "name": "Mehrspieler", "stems": ["mehrspieler", "multiplayer", "koop"], "gewicht": 10 },
+    { "name": "Online", "stems": ["online", "netzwerk", "server"], "gewicht": 9 },
+    { "name": "3D", "stems": ["3d", "dreidimensional"], "gewicht": 9 },
+    { "name": "KI-Bots", "stems": ["ki-bot", "bots", "gegner-ki", "computergegner"], "gewicht": 7 },
+    { "name": "Editor", "stems": ["editor", "baukasten"], "gewicht": 7 },
+    { "name": "Shop", "stems": ["shop", "laden", "händler"], "gewicht": 4 },
+    { "name": "Kampagne", "stems": ["kampagne", "story", "missionen"], "gewicht": 6 },
+    { "name": "Karten", "stems": ["karte", "karten", "level"], "gewicht": 4 },
+    { "name": "Animationen", "stems": ["animation", "animiert"], "gewicht": 4 },
+    { "name": "Sounds", "stems": ["sound", "musik", "audio"], "gewicht": 3 },
+    { "name": "Turniere", "stems": ["turnier", "rangliste"], "gewicht": 5 },
+    { "name": "Speichern", "stems": ["speichern", "spielstand"], "gewicht": 3 },
+    { "name": "Statistiken", "stems": ["statistik"], "gewicht": 3 }
+  ]
+}

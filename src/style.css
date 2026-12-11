@@ -123,5 +123,5 @@ details > summary { cursor: pointer; color: var(--muted); font-size: 14px; paddi
   padding: 16px; outline: none; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
 .editor:empty::before { content: attr(data-ph); color: var(--muted); }
 .editor h2 { font-size: 22px; } .editor h3 { font-size: 18px; }
-.editor font[size='2'] { font-size: 13px; } .editor font[size='5'] { font-size: 21px; }
+.editor font[size='2'] { font-size: 13px; } .editor font[size='3'] { font-size: 16px; } .editor font[size='5'] { font-size: 21px; }
 .prompt-box { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 14px; }
