@@ -3,14 +3,14 @@
   "concepts": [
     {
       "id": "fps-offline",
-      "name": "Tactical FPS",
+      "name": "Crossfall",
       "type": "pc",
-      "description": "Ein rundenbasierter 3D-Teamshooter für Windows. Du spielst offline mit und gegen Bots. Eigene Karten, Teamentscheidungen und eine gemeinsame Kaufphase prägen die Matches.",
+      "description": "Crossfall ist ein taktischer 3D-Teamshooter für Windows. Du spielst offline mit und gegen Bots. Eigene Maps, kurze Runden, eine Kaufphase und Teamentscheidungen prägen das Spiel.",
       "steps": [
         {
           "id": "fps-grundlage",
           "title": "Spielidentität und Grundkonzept",
-          "goal": "Ein eigenständiges Spiel in Godot 4 mit stilisierter, glaubwürdiger 3D-Grafik. Die Windows-EXE läuft offline. Spielname und erste Karte sind noch offen."
+          "goal": "Crossfall soll leicht zugänglich und schwer zu meistern sein. Die Regeln und der Anspruch variieren je nach Modus. Die regulären Matches stehen im Mittelpunkt. E-Sport ist als kleiner Zusatzmodus vorgesehen.\n\nSpielwelt\nDie Handlung spielt in einer glaubwürdigen Gegenwart mit fiktiven Staaten und Organisationen. Zwei klar erkennbare Fraktionen haben jeweils mehrere spielbare Figuren mit eigenen Namen, Charaktermodellen und Hintergrundgeschichten.\n\nGrafik und Bedienung\nRealistische Schauplätze und militärisch geprägte Figuren treffen auf farbenfrohe Skins und ein modernes, gut lesbares E-Sport-HUD. Deutsch und Englisch sind jederzeit in den Einstellungen umschaltbar.\n\nTechnik\nGodot 4, eigenständige Windows-EXE, vollständig offline spielbar. Die Entwicklung erfolgt in einzeln testbaren Etappen."
         },
         {
           "id": "fps-prototyp",
