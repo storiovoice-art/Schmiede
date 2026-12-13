@@ -103,7 +103,10 @@ function overview(c: Concept, isNew: boolean): HTMLElement {
       h('button', {
         class: 'btn danger grow', onclick: async () => {
           if (!(await confirmDialog('Konzept löschen?', `„${c.name}“ wird mit allen Inhalten gelöscht.`))) return;
-          state.data.concepts = state.data.concepts.filter((x) => x !== c); save();
+          state.data.concepts = state.data.concepts.filter((x) => x !== c);
+          delete state.lib.vars[c.id];
+          c.steps.forEach((st) => { delete state.lib.assemblies[st.id]; delete state.lib.history[st.id]; });
+          save();
           go('#/'); toast('Konzept gelöscht');
         },
       }, icon('muell', 18), 'Löschen')));

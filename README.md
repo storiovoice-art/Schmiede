@@ -19,4 +19,6 @@ npm test          # Tests
 npm run dev       # im Browser
 npm run build && npx cap sync android && (cd android && ./gradlew assembleDebug)
 ```
+**Bausteine:** wiederverwendbare Textstücke mit Variablen (`{{spielname}}`, `{{plattform}}`, `{{etappe}}`, eigene pro Konzept). In jeder Etappe baut „Zusammenbauen“ daraus einen Prompt. Gespeichert in einem eigenen IndexedDB-Bereich (`bausteine`), im Backup enthalten.
+
 Die Schätzformel und Gewichte stehen in `src/estimate-config.json`.
