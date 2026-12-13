@@ -123,3 +123,13 @@ export function seedLibrary(): Library {
     'Schreibe mir am Ende in wenigen Sätzen: was an {{spielname}} in {{etappe}} fertig ist, wo ich das Ergebnis finde und was noch fehlt.');
   return lib;
 }
+
+/** Frühere Fassung wiederherstellen; die aktuelle wandert in den Verlauf */
+export function restoreVersion(lib: Library, step: { id: string; prompt: string }, index: number) {
+  const list = lib.history[step.id] ?? [];
+  const v = list[index];
+  if (!v) return;
+  list.splice(index, 1);
+  pushHistory(lib, step.id, step.prompt);
+  step.prompt = v.text;
+}
