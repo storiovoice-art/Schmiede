@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "concepts": [
+    {
+      "id": "fps-offline",
+      "name": "Tactical FPS",
+      "type": "pc",
+      "description": "Ein rundenbasierter 3D-Teamshooter für Windows. Du spielst offline mit und gegen Bots. Eigene Karten, Teamentscheidungen und eine gemeinsame Kaufphase prägen die Matches.",
+      "steps": [
+        {
+          "id": "fps-grundlage",
+          "title": "Spielidentität und Grundkonzept",
+          "goal": "Ein eigenständiges Spiel in Godot 4 mit stilisierter, glaubwürdiger 3D-Grafik. Die Windows-EXE läuft offline. Spielname und erste Karte sind noch offen."
+        },
+        {
+          "id": "fps-prototyp",
+          "title": "Erster spielbarer Prototyp",
+          "goal": "Eine kompakte Testumgebung mit Bewegung, Kamera und einstellbarer Steuerung. Vor dem Ausbau die Windows-Version testen und die Bildzeiten messen."
+        }
+      ]
+    }
+  ]
+}

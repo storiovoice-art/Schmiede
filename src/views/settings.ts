@@ -1,3 +1,4 @@
+import { syncCard } from './sync';
 import { Capacitor } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
@@ -54,6 +55,7 @@ export function settingsView(): HTMLElement {
   const cal = calibrationFactor(state.data.concepts);
   return h('section', { class: 'page' },
     h('h1', null, 'Einstellungen'),
+    syncCard(),
     h('div', { class: 'card stack' },
       h('h3', null, 'Darstellung'),
       chipRow(st.theme, { dark: 'Dunkel', light: 'Hell' }, (v) => { st.theme = v; save(); })),

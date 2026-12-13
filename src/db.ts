@@ -19,10 +19,10 @@ function openDb(): Promise<IDBDatabase> {
   });
 }
 
-async function read(store: string): Promise<any> {
+async function read(store: string, key = KEY): Promise<any> {
   const db = await openDb();
   const raw = await new Promise<any>((resolve, reject) => {
-    const r = db.transaction(store).objectStore(store).get(KEY);
+    const r = db.transaction(store).objectStore(store).get(key);
     r.onsuccess = () => resolve(r.result);
     r.onerror = () => reject(r.error);
   });
@@ -67,4 +67,26 @@ export function importJson(text: string): AppData {
   try { raw = JSON.parse(text); } catch { throw new Error('Die Datei ist kein gültiges Backup.'); }
   if (!raw || !Array.isArray(raw.concepts)) throw new Error('Die Datei enthält keine Konzepte.');
   return migrate(raw);
+}
+
+
+const PRE_SYNC = 'vor-sync';
+export async function previousSync(): Promise<AppData | null> {
+  const saved = await read(STORE, PRE_SYNC);
+  return saved ? migrate(saved) : null;
+}
+
+// Persist both snapshots together, including changes still waiting for autosave.
+export async function commitSync(before: AppData, after: AppData) {
+  const db = await openDb();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.oncomplete = () => resolve();
+      tx.onabort = () => reject(tx.error);
+      const store = tx.objectStore(STORE);
+      store.put(before, PRE_SYNC);
+      store.put(after, KEY);
+    });
+  } finally { db.close(); }
 }

@@ -1,3 +1,4 @@
+import { syncOnLaunch } from './views/sync';
 import './style.css';
 import { h, icon } from './ui';
 import { initStore, onReplace, state } from './store';
@@ -53,4 +54,4 @@ function render(animate = true) {
 window.addEventListener('hashchange', () => { render(); main.scrollTop = 0; });
 onReplace(() => render());
 
-initStore().then(() => render());
+initStore().then(() => { render(); syncOnLaunch(); });

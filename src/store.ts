@@ -1,5 +1,5 @@
 import { AppData, Concept, emptyData } from './model';
-import { loadData, loadLibrary, saveData, saveLibrary } from './db';
+import { commitSync, loadData, loadLibrary, saveData, saveLibrary } from './db';
 import { emptyLibrary, Library } from './library';
 
 export const state: { data: AppData; lib: Library } = { data: emptyData(), lib: emptyLibrary() };
@@ -35,3 +35,16 @@ export function replaceData(d: AppData, lib?: Library | null) {
 export function onReplace(l: () => void) { listeners.push(l); }
 
 export const findConcept = (id: string) => state.data.concepts.find((c) => c.id === id);
+
+
+export async function applySync(next: AppData) {
+  clearTimeout(timer);
+  try {
+    await commitSync(state.data, next);
+  } catch (error) {
+    save();
+    throw error;
+  }
+  state.data = next;
+  listeners.forEach(l => l());
+}

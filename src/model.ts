@@ -40,7 +40,7 @@ export interface Concept {
   createdAt: number; updatedAt: number;
 }
 export interface Settings { theme: 'dark' | 'light'; usedPct: number; resetHours: number | null }
-export interface AppData { version: number; concepts: Concept[]; settings: Settings }
+export interface AppData { syncBase?: import("./sync").Catalog; version: number; concepts: Concept[]; settings: Settings }
 
 let counter = 0;
 export function uid(): string {
@@ -123,6 +123,7 @@ export function migrate(raw: any): AppData {
   const s = raw.settings ?? {};
   return {
     version: DATA_VERSION,
+    ...(raw.syncBase?.version === 1 && Array.isArray(raw.syncBase.concepts) ? { syncBase: raw.syncBase } : {}),
     concepts: arr(raw.concepts).map(normConcept),
     settings: {
       theme: pick(s.theme, ['dark', 'light'] as const, 'dark'),

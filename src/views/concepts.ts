@@ -1,3 +1,4 @@
+import { syncButton } from './sync';
 import { h, icon, fmtDate, select } from '../ui';
 import { save, state } from '../store';
 import { Concept, ConceptStatus, newConcept, Platform, PLATFORM_LABEL, PRIORITY_LABEL, PRIORITY_RANK, STATUS_LABEL } from '../model';
@@ -60,6 +61,7 @@ export function conceptsView(): HTMLElement {
         go('#/c/' + c.id + '/uebersicht?neu=1');
       },
     }, icon('plus'), 'Neues Konzept'),
+    syncButton(),
     h('div', { class: 'stack', style: 'margin-bottom:14px' },
       h('input', { type: 'search', placeholder: 'Suchen …', value: ui.q, oninput: (e: Event) => { ui.q = (e.target as HTMLInputElement).value; renderList(); } }),
       chips(ui.type, { alle: 'Alle Typen', ...PLATFORM_LABEL } as Record<string, string>, (v) => (ui.type = v as any)),
