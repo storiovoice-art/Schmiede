@@ -1,42 +1,65 @@
 import { AppData, migrate } from './model';
+import { Library, migrateLibrary, seedLibrary } from './library';
 
 const DB_NAME = 'konzeptschmiede';
 const STORE = 'daten';
 const KEY = 'haupt';
+const LIB_STORE = 'bausteine';
 
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, 1);
-    req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+    const req = indexedDB.open(DB_NAME, 2);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+      if (!db.objectStoreNames.contains(LIB_STORE)) db.createObjectStore(LIB_STORE);
+    };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
   });
 }
 
-export async function loadData(): Promise<AppData> {
+async function read(store: string): Promise<any> {
   const db = await openDb();
   const raw = await new Promise<any>((resolve, reject) => {
-    const r = db.transaction(STORE).objectStore(STORE).get(KEY);
+    const r = db.transaction(store).objectStore(store).get(KEY);
     r.onsuccess = () => resolve(r.result);
     r.onerror = () => reject(r.error);
   });
   db.close();
-  return migrate(raw);
+  return raw;
 }
 
-export async function saveData(data: AppData): Promise<void> {
+async function write(store: string, value: unknown): Promise<void> {
   const db = await openDb();
   await new Promise<void>((resolve, reject) => {
-    const tx = db.transaction(STORE, 'readwrite');
-    tx.objectStore(STORE).put(JSON.parse(JSON.stringify(data)), KEY);
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).put(JSON.parse(JSON.stringify(value)), KEY);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
   db.close();
 }
 
-export function exportJson(data: AppData): string {
-  return JSON.stringify({ app: 'Konzeptschmiede', exportedAt: new Date().toISOString(), ...data }, null, 2);
+export const loadData = async (): Promise<AppData> => migrate(await read(STORE));
+export const saveData = (data: AppData) => write(STORE, data);
+
+/** Bausteine laden; beim ersten Start nach dem Update werden Beispielbausteine angelegt */
+export async function loadLibrary(): Promise<Library> {
+  const raw = await read(LIB_STORE);
+  if (raw === undefined) { const lib = seedLibrary(); await saveLibrary(lib); return lib; }
+  return migrateLibrary(raw);
+}
+export const saveLibrary = (lib: Library) => write(LIB_STORE, lib);
+
+export function exportJson(data: AppData, lib?: Library): string {
+  return JSON.stringify({ app: 'Konzeptschmiede', exportedAt: new Date().toISOString(), ...data, bausteine: lib }, null, 2);
+}
+
+/** Bausteine aus einem Backup; null bei älteren Backups ohne Bausteine */
+export function importLibrary(text: string): Library | null {
+  const raw = JSON.parse(text);
+  return raw?.bausteine ? migrateLibrary(raw.bausteine) : null;
 }
 
 export function importJson(text: string): AppData {

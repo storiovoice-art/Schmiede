@@ -125,3 +125,7 @@ details > summary { cursor: pointer; color: var(--muted); font-size: 14px; paddi
 .editor h2 { font-size: 22px; } .editor h3 { font-size: 18px; }
 .editor font[size='2'] { font-size: 13px; } .editor font[size='3'] { font-size: 16px; } .editor font[size='5'] { font-size: 21px; }
 .prompt-box { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 14px; }
+.var { color: var(--accent); background: var(--accent-soft); border-radius: 5px; padding: 0 2px; font-weight: 600; }
+.muted-box { background: var(--card2); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+.warn-box { background: rgba(240,163,60,.14); color: var(--warn); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.nav-item span { white-space: nowrap; }

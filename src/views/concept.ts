@@ -9,6 +9,7 @@ import { conceptEstimate, rangeText } from '../estimate';
 import { htmlToText } from '../sanitize';
 import { go, refresh } from '../main';
 import { descriptionTab } from './description';
+import { cleanVarName } from '../library';
 import { checklistsTab } from './checklists';
 import { ideasTab } from './ideas';
 import { stepsTab } from './steps';
@@ -87,12 +88,15 @@ function overview(c: Concept, isNew: boolean): HTMLElement {
       h('div', { class: 'row' }, ICONS.map((ic) =>
         h('button', { class: 'iconpick' + (ic === c.icon ? ' on' : ''), 'aria-label': ic,
           onclick: () => { c.icon = ic; save(c); refresh(); } }, icon(ic))))),
+    varsCard(c),
     h('div', { class: 'row' },
       h('button', { class: 'btn grow', onclick: () => copyText(conceptText(c)) }, icon('kopie', 18), 'Als Text kopieren'),
       h('button', {
         class: 'btn grow', onclick: () => {
           const copy = cloneConcept(c);
-          state.data.concepts.push(copy); save();
+          state.data.concepts.push(copy);
+          if (state.lib.vars[c.id]) state.lib.vars[copy.id] = state.lib.vars[c.id].map((v) => ({ ...v }));
+          save();
           toast('Konzept dupliziert'); go('#/c/' + copy.id);
         },
       }, 'Duplizieren'),
@@ -103,6 +107,20 @@ function overview(c: Concept, isNew: boolean): HTMLElement {
           go('#/'); toast('Konzept gelöscht');
         },
       }, icon('muell', 18), 'Löschen')));
+}
+
+/** Eigene Variablen des Konzepts für Bausteine, z. B. {{paket_id}} */
+function varsCard(c: Concept) {
+  const vars = state.lib.vars[c.id] ?? [];
+  const s = () => save();
+  return h('div', { class: 'card stack' },
+    h('h3', null, 'Variablen für Bausteine'),
+    h('div', { class: 'muted' }, 'Automatisch: {{spielname}}, {{plattform}}, {{etappe}}. Eigene Variablen hier festlegen:'),
+    vars.map((v, i) => h('div', { class: 'row', style: 'flex-wrap:nowrap' },
+      h('input', { value: v.name, placeholder: 'name', style: 'flex:2', onchange: (e: Event) => { v.name = cleanVarName((e.target as HTMLInputElement).value); s(); refresh(); } }),
+      h('input', { value: v.value, placeholder: 'Wert', style: 'flex:3', oninput: (e: Event) => { v.value = (e.target as HTMLInputElement).value; s(); } }),
+      h('button', { class: 'icon-btn', 'aria-label': 'Variable löschen', onclick: () => { vars.splice(i, 1); s(); refresh(); } }, icon('muell')))),
+    h('button', { class: 'btn small', onclick: () => { (state.lib.vars[c.id] ??= []).push({ name: '', value: '' }); s(); refresh(); } }, icon('plus', 16), 'Variable hinzufügen'));
 }
 
 /** Beschreibung, Checklisten und Prompts als Klartext */

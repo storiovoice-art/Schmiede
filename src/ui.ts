@@ -44,6 +44,7 @@ const PATHS: Record<string, string> = {
   muell: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
   kopie: 'M8 8h12v12H8zM4 16V4h12',
   mehr: 'M12 5v.01M12 12v.01M12 19v.01',
+  baustein: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   haken: 'M5 12l5 5 9-10',
   suche: 'M10.5 4a6.5 6.5 0 110 13 6.5 6.5 0 010-13zM15.5 15.5L21 21',
 };

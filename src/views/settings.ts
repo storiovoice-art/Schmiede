@@ -3,14 +3,14 @@ import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { h, icon, toast, confirmDialog } from '../ui';
 import { replaceData, save, state } from '../store';
-import { exportJson, importJson } from '../db';
+import { exportJson, importJson, importLibrary } from '../db';
 import { calibrationFactor } from '../estimate';
 import { refresh } from '../main';
 import { capacityCard } from './today';
 import { chipRow } from './parts';
 
 async function exportBackup() {
-  const json = exportJson(state.data);
+  const json = exportJson(state.data, state.lib);
   const name = `konzeptschmiede-backup-${new Date().toISOString().slice(0, 10)}.json`;
   if (!Capacitor.isNativePlatform()) {
     const a = h('a', { href: URL.createObjectURL(new Blob([json], { type: 'application/json' })), download: name });
@@ -37,9 +37,12 @@ function importBackup() {
     const file = input.files?.[0];
     if (!file) return;
     try {
-      const data = importJson(await file.text());
-      if (!(await confirmDialog('Backup importieren?', `${data.concepts.length} Konzepte laden. Alle aktuellen Daten werden ersetzt.`, 'Ersetzen'))) return;
-      replaceData(data);
+      const text = await file.text();
+      const data = importJson(text);
+      const lib = importLibrary(text);
+      const what = `${data.concepts.length} Konzepte` + (lib ? ` und ${lib.blocks.length} Bausteine` : '');
+      if (!(await confirmDialog('Backup importieren?', `${what} laden. Die aktuellen Daten werden ersetzt.`, 'Ersetzen'))) return;
+      replaceData(data, lib);
       toast('Backup importiert');
     } catch (e) { toast((e as Error).message); }
   });

@@ -1,13 +1,15 @@
 import { AppData, Concept, emptyData } from './model';
-import { loadData, saveData } from './db';
+import { loadData, loadLibrary, saveData, saveLibrary } from './db';
+import { emptyLibrary, Library } from './library';
 
-export const state: { data: AppData } = { data: emptyData() };
+export const state: { data: AppData; lib: Library } = { data: emptyData(), lib: emptyLibrary() };
 
 let timer: ReturnType<typeof setTimeout> | undefined;
 let listeners: (() => void)[] = [];
 
 export async function initStore() {
   try { state.data = await loadData(); } catch (e) { console.error(e); }
+  try { state.lib = await loadLibrary(); } catch (e) { console.error(e); }
   document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
 }
 
@@ -21,11 +23,12 @@ export function save(concept?: Concept) {
 export function flush() {
   clearTimeout(timer);
   timer = undefined;
-  return saveData(state.data).catch((e) => console.error(e));
+  return Promise.all([saveData(state.data), saveLibrary(state.lib)]).catch((e) => console.error(e));
 }
 
-export function replaceData(d: AppData) {
+export function replaceData(d: AppData, lib?: Library | null) {
   state.data = d;
+  if (lib) state.lib = lib;
   flush();
   listeners.forEach((l) => l());
 }
