@@ -13,6 +13,11 @@
           "goal": "Crossfall soll leicht zugänglich und schwer zu meistern sein. Die Regeln und der Anspruch variieren je nach Modus. Die regulären Matches stehen im Mittelpunkt. E-Sport ist als kleiner Zusatzmodus vorgesehen.\n\nSpielwelt\nDie Handlung spielt in einer glaubwürdigen Gegenwart mit fiktiven Staaten und Organisationen. Zwei klar erkennbare Fraktionen haben jeweils mehrere spielbare Figuren mit eigenen Namen, Charaktermodellen und Hintergrundgeschichten.\n\nGrafik und Bedienung\nRealistische Schauplätze und militärisch geprägte Figuren treffen auf farbenfrohe Skins und ein modernes, gut lesbares E-Sport-HUD. Deutsch und Englisch sind jederzeit in den Einstellungen umschaltbar.\n\nTechnik\nGodot 4, eigenständige Windows-EXE, vollständig offline spielbar. Die Entwicklung erfolgt in einzeln testbaren Etappen."
         },
         {
+          "id": "fps-grafik",
+          "title": "02 · Grafikstil und Atmosphäre",
+          "goal": "2.1 Charakterdesign\nRealistische Proportionen und detaillierte Gesichter. Einige Figuren zeigen ihr Gesicht, andere tragen Helm, Maske oder beides. Beide Fraktionen bleiben durch ihre Silhouetten und Kleidung unterscheidbar.\n\n2.2 Karten und Licht\nJede Map erhält eine eigene Farbpalette, passend zu Region und Atmosphäre. Helle Spielflächen und klare Kontraste machen Figuren auch vor detailreichen Hintergründen gut erkennbar.\n\n2.3 Wetter und Tageszeit\nVor jedem Match lassen sich Wetter und Tageszeit unabhängig voneinander wählen. Die Kartenansicht zeigt die gewählte Kombination vor dem Start.\n\n2.4 Animationen\nGlaubwürdige Bewegungen und flüssige Übergänge. Eingaben wirken direkt, auch wenn gerade eine Animation läuft.\n\n2.5 Hauptmenü\nDunkles, minimalistisches Menü mit interaktiver Navigation. Im animierten 3D-Hintergrund ist der ausgewählte Charakter zu sehen.\n\n2.6 Farben\nSchwarz als Basis, Weiß für Texte und Orange für aktive Menüpunkte, Auswahlrahmen und zentrale Aktionen."
+        },
+        {
           "id": "fps-prototyp",
           "title": "Erster spielbarer Prototyp",
           "goal": "Eine kompakte Testumgebung mit Bewegung, Kamera und einstellbarer Steuerung. Vor dem Ausbau die Windows-Version testen und die Bildzeiten messen."
